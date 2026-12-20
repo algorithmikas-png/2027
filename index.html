@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым 2027 годом, мама!</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: linear-gradient(160deg, #76bce9, #c9e4fa, #f8ddec);
+    overflow-x: hidden;
+}
+
+.scene {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+h1 {
+    color: white;
+    font-size: clamp(30px, 6vw, 58px);
+    text-shadow: 3px 4px #6598c3;
+}
+
+.subtitle {
+    color: #315e83;
+    font-size: 21px;
+}
+
+#open {
+    display: none;
+}
+
+.gift-area {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    min-height: 350px;
+    display: grid;
+    place-items: center;
+}
+
+.gift-button {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: bounce 1.5s infinite;
+}
+
+.gift-icon {
+    font-size: 150px;
+    filter: drop-shadow(0 15px 10px #777);
+}
+
+.gift-hint {
+    background: white;
+    color: #d65d8a;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-18px) rotate(4deg);
+    }
+}
+
+#open:checked ~ .gift-area .gift-button {
+    display: none;
+}
+
+/* КОНФЕТТИ */
+
+.confetti {
+    position: absolute;
+    inset: 0;
+    display: none;
+    pointer-events: none;
+}
+
+#open:checked ~ .gift-area .confetti {
+    display: block;
+}
+
+.confetti i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 13px;
+    height: 22px;
+    border-radius: 4px;
+    opacity: 0;
+}
+
+.confetti i:nth-child(1) { background: #ff5687; --x:-200px; --y:-150px; }
+.confetti i:nth-child(2) { background: #ffd84d; --x:190px; --y:-160px; }
+.confetti i:nth-child(3) { background: #50d7f0; --x:-220px; --y:20px; }
+.confetti i:nth-child(4) { background: #9a70ed; --x:220px; --y:30px; }
+.confetti i:nth-child(5) { background: #5bd69a; --x:-140px; --y:170px; }
+.confetti i:nth-child(6) { background: #ff984d; --x:140px; --y:180px; }
+.confetti i:nth-child(7) { background: white; --x:0px; --y:-210px; }
+.confetti i:nth-child(8) { background: #ff5687; --x:80px; --y:210px; }
+
+#open:checked ~ .gift-area .confetti i {
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% {
+        transform: translate(0,0) rotate(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(var(--x),var(--y)) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ОЛЕНЬ */
+
+.reveal {
+    display: none;
+    animation: appear 1s ease-out;
+}
+
+#open:checked ~ .gift-area .reveal {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(100px) scale(.4);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.deer {
+    font-size: clamp(130px, 25vw, 190px);
+    line-height: 1.3;
+    filter: drop-shadow(5px 10px 8px #76533c);
+    animation: deerBounce 2s infinite;
+}
+
+@keyframes deerBounce {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-12px) rotate(5deg);
+    }
+}
+
+/* ТАБЛИЧКА */
+
+.sign {
+    display: inline-block;
+    background: linear-gradient(135deg, #ffe6a3, #c9874d);
+    color: #854326;
+    border: 8px solid #92552e;
+    border-radius: 18px;
+    padding: 12px 45px;
+    font-size: 70px;
+    font-weight: bold;
+    box-shadow: 0 10px 0 #704126;
+    transform: rotate(-3deg);
+}
+
+/* ПОЗДРАВЛЕНИЕ */
+
+.message {
+    background: white;
+    color: #754d75;
+    max-width: 700px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 25px;
+    font-size: 22px;
+    line-height: 1.6;
+    box-shadow: 0 10px 25px #9bb9cc;
+}
+
+.message strong {
+    color: #d65d8a;
+}
+
+.footer {
+    color: white;
+    font-size: 19px;
+    margin-top: 20px;
+}
+
+.trees {
+    position: absolute;
+    bottom: 10px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    font-size: 55px;
+    pointer-events: none;
+}
+
+@media(max-width: 500px) {
+    .gift-area {
+        min-height: 300px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
+
+    .sign {
+        font-size: 55px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+<h1>🎄 С Новым 2027 годом! 🎄</h1>
+
+<p class="subtitle">
+Для самой замечательной мамы ❤️
+</p>
+
+<input type="checkbox" id="open">
+
+<div class="gift-area">
+
+<label for="open" class="gift-button">
+    <span class="gift-icon">🎁</span>
+    <span class="gift-hint">Нажми на подарок!</span>
+</label>
+
+<div class="confetti">
+    <i></i><i></i><i></i><i></i>
+    <i></i><i></i><i></i><i></i>
+</div>
+
+<div class="reveal">
+
+    <div class="deer">🦌</div>
+
+    <div class="sign">2027</div>
+
+    <div class="message">
+        <strong>Мамочка, с Новым годом! ❤️</strong>
+        <br><br>
+        Желаю тебе счастья, крепкого здоровья,
+        улыбок и исполнения самых заветных желаний!
+        Пусть каждый день будет наполнен
+        теплом, любовью и чудесами!
+        <br><br>
+        <strong>Я тебя очень люблю! 💖</strong>
+    </div>
+
+</div>
+
+</div>
+
+<div class="footer">
+    Сделано с любовью для самой лучшей мамы!
+</div>
+
+<div class="trees">
+    <span>🎄</span>
+    <span>🎄</span>
+</div>
+
+</div>
+
+</body>
+</html>
